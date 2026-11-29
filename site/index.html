@@ -151,6 +151,7 @@
     .off-item .tint::after { background: var(--night-ink); opacity: .62; }
     .off-item figcaption { padding-block-start: 16px; max-inline-size: 30ch; }
     .off-item h3 { font: 600 var(--step-lead)/1.2 var(--text); }
+    .off-item h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
     .off-item .role { margin: 0 0 8px; }
     .off-item p { margin: 0; }
     .off-item img { scale: var(--zoom, 1); transform-origin: var(--origin, 50% 50%); transition: transform .8s var(--ease); }
@@ -445,7 +446,7 @@
   $("off-grid").insertAdjacentHTML("beforeend", (d.offDuty || []).map((o) => `
     <figure class="off-item rise">
       <div class="tint">${pic(o, "(min-width: 768px) 30vw, 78vw", `class="photo" alt="" style="object-position:${esc(o.pos || "50% 50%")};--zoom:${+o.zoom || 1};--origin:${esc(o.pos || "50% 50%")}"`)}</div>
-      <figcaption><h3>${esc(o.title)}</h3><div class="role">${esc(o.role)}</div><p>${esc(o.text)}</p></figcaption>
+      <figcaption><h3>${o.url ? `<a href="${esc(o.url)}">${esc(o.title)}</a>` : esc(o.title)}</h3><div class="role">${esc(o.role)}</div><p>${esc(o.text)}</p></figcaption>
     </figure>`).join(""));
 
   // Footer links.

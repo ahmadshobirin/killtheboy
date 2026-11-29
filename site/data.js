@@ -25,6 +25,8 @@ window.KTB = {
   // or panel: "log" | "swap" for a drawn fragment.
   lab: [
     { name: "This page", kind: "Live, public", host: "killtheboy.my.id", url: "https://killtheboy.my.id", status: "live", image: "assets/server-rack.jpg", pos: "50% 30%" },
+    { name: "Cekelan Pitu", kind: "Live, public, card game", host: "jenggesan.killtheboy.my.id", url: "https://jenggesan.killtheboy.my.id", status: "live", image: "assets/playing-card.jpg", pos: "100% 40%" },
+    { name: "Jellyfin", kind: "Live, login required", host: "jellyfin.killtheboy.my.id", url: "https://jellyfin.killtheboy.my.id", status: "live", image: "assets/server-rack.jpg", pos: "80% 50%" },
     { name: "Status", kind: "Planned, public", host: "status.killtheboy.my.id", status: "planned", image: "assets/server-rack.jpg", pos: "50% 80%" },
     { name: "Grafana", kind: "Planned, private", host: "grafana.killtheboy.my.id", status: "planned", image: "assets/server-rack.jpg", pos: "20% 55%" },
     { name: "Log reader", kind: "Planned tool", host: "Paste access logs, see who knocked", status: "planned", panel: "log" },
@@ -35,7 +37,7 @@ window.KTB = {
   offDuty: [
     { title: "Career mode", role: "Playing", text: "EA FC, far too many seasons with the same club and a transfer budget I never respect.", image: "assets/football.jpg", pos: "40% 50%" },
     { title: "Sastra Indonesia", role: "Reading", text: "Indonesian novels and short stories, read between deploys and long builds.", image: "assets/old-books.jpg", pos: "50% 50%" },
-    { title: "Card games", role: "Playing", text: "Anything with a deck, a table and a little strategy.", image: "assets/playing-card.jpg", pos: "100% 40%", zoom: 1.3 },
-    { title: "Season five", role: "Rewatching", text: "Game of Thrones, mostly for one conversation at Castle Black.", image: "assets/snow-night.jpg", pos: "50% 50%" },
+    { title: "Card games", role: "Playing", text: "Anything with a deck, a table and a little strategy. Cekelan Pitu, a four-player remi with a wild joker, runs on this server.", url: "https://jenggesan.killtheboy.my.id", image: "assets/playing-card.jpg", pos: "100% 40%", zoom: 1.3 },
+    { title: "Skald", role: "Watching", text: "My own film library, streamed from the home server through Jellyfin.", url: "https://jellyfin.killtheboy.my.id", image: "assets/skald.jpg", pos: "50% 50%" },
   ],
 };
