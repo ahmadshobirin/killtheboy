@@ -90,10 +90,16 @@
     .quote blockquote::before { content: "“"; display: block; font: 400 clamp(5rem, 3rem + 9vw, 11rem)/.6 var(--display); margin-block-end: .08em; }
     .quote figcaption { margin-block-start: 22px; font-size: var(--step-small); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
     .quote figcaption .src { display: block; opacity: .7; font-weight: 400; margin-block-start: 4px; }
-    .share { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 22px; }
-    .share button { font: 600 var(--step-small)/1 var(--text); letter-spacing: .08em; text-transform: uppercase; min-block-size: 44px; padding-inline: 18px; color: inherit; background: none; border: 2px solid currentColor; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
-    .share button:hover { background: var(--night-ink); color: var(--night); }
-    .share button:focus-visible { outline: 3px solid var(--night-ink); outline-offset: 3px; }
+    .share { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 26px; }
+    .share button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding-inline: 22px; font: 600 var(--step-small)/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--night-ink); background: none; border: 2px solid var(--night-ink); border-radius: 99px; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease); }
+    .share button svg { inline-size: 18px; block-size: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .share .primary { background: var(--night-ink); color: var(--night); }
+    @media (hover: hover) {
+      .share button:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--night-ink); }
+      .share .primary:hover { box-shadow: 4px 4px 0 #fff; }
+    }
+    .share button:active { transform: none; box-shadow: none; }
+    .share button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     @media (min-width: 900px) {
       .quote { max-inline-size: min(100%, 24em); }
       .quote:nth-child(even) { justify-self: end; }
@@ -180,19 +186,22 @@
         $("terjemahan-h").hidden = false;
       }
 
+      var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg>';
+      var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
       var shareUrl = function (q) { return location.origin + "/sastra/k/" + window.sastraSlug(q) + "/"; };
       $("quotes").innerHTML = quotes.map(function (q, i) {
         return '<figure class="quote"><blockquote>' + esc(q.text) + '</blockquote>' +
           '<figcaption>' + esc(q.author) + tag(q) + (q.source ? '<span class="src">' + esc(q.source) + '</span>' : '') + '</figcaption>' +
-          '<div class="share"><button type="button" data-share="' + i + '">Bagikan</button>' +
-          '<button type="button" data-copy="' + i + '">Salin tautan</button></div></figure>';
+          '<div class="share"><button type="button" class="primary" data-share="' + i + '">' + ICON_SHARE + '<span>Bagikan</span></button>' +
+          '<button type="button" data-copy="' + i + '">' + ICON_LINK + '<span>Salin tautan</span></button></div></figure>';
       }).join("");
 
       var flash = function (btn, msg) {
-        var old = btn.dataset.label || (btn.dataset.label = btn.textContent);
-        btn.textContent = msg;
+        var el = btn.querySelector("span");
+        var old = btn.dataset.label || (btn.dataset.label = el.textContent);
+        el.textContent = msg;
         clearTimeout(btn._t);
-        btn._t = setTimeout(function () { btn.textContent = old; }, 1800);
+        btn._t = setTimeout(function () { el.textContent = old; }, 1800);
       };
       var copy = function (text) {
         if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
