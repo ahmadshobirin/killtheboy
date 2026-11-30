@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Builds one static share page + 1200x630 card image per quote in site/sastra/data.js.
-// Output: site/sastra/k/<slug>/index.html and card.png (what WhatsApp reads for the link preview).
+// Builds one static share page + card images per quote in site/sastra/data.js.
+// Output: site/sastra/k/<slug>/index.html, card.png (1200x630, the link preview) and story.png (1080x1920, for WhatsApp/Instagram stories).
 // Usage: node tools/build-quotes.mjs   (CHROME_PATH overrides the headless Chrome binary)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -33,7 +33,11 @@ function chrome() {
 }
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Keeps hyphenated words (mimpi-mimpi) on one line in the card images.
+const img = (t) => esc(t).replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, (w) => `<span style="white-space:nowrap">${w}</span>`);
 const size = (n) => (n <= 70 ? 68 : n <= 110 ? 58 : n <= 160 ? 48 : n <= 220 ? 40 : 34);
+
+const storySize = (n) => (n <= 70 ? 110 : n <= 110 ? 94 : n <= 160 ? 80 : n <= 220 ? 68 : 58);
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap";
 
@@ -46,7 +50,20 @@ body{width:1200px;height:630px;background:#ff7a1f;color:#050f16;font:600 ${size(
 .f{display:flex;justify-content:space-between;align-items:center;border-top:4px solid #050f16;margin:0 -72px;padding:0 72px;height:104px;font:600 24px/1.2 "Work Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .f small{display:block;font:400 20px/1.3 "Work Sans",sans-serif;opacity:.75;margin-top:4px;letter-spacing:.06em}
 .u{font:400 34px/1 Anton,sans-serif;letter-spacing:.02em}
-</style><div class="mark">“</div><div class="t"><p>${esc(q.text)}</p></div>
+</style><div class="mark">“</div><div class="t"><p>${img(q.text)}</p></div>
+<div class="f"><div>${esc(q.author)}${q.source ? `<small>${esc(q.source)}</small>` : ""}</div><div class="u">killtheboy.my.id/sastra</div></div>`;
+}
+
+function storyHtml(q) {
+  return `<!doctype html><meta charset="utf-8"><link href="${FONTS}" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:#ff7a1f;color:#050f16;font:600 ${storySize(q.text.length)}px/1.16 "Work Sans",sans-serif;letter-spacing:-.015em;display:flex;flex-direction:column;padding:240px 96px 0;overflow:hidden}
+.mark{font:400 380px/.6 Anton,sans-serif;height:190px}
+.t{flex:1;display:flex;align-items:center;text-wrap:balance}
+.f{border-top:6px solid #050f16;margin:0 -96px;padding:44px 96px 0;height:420px;font:600 38px/1.25 "Work Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.f small{display:block;font:400 32px/1.3 "Work Sans",sans-serif;opacity:.75;margin-top:8px;letter-spacing:.06em}
+.u{font:400 56px/1 Anton,sans-serif;letter-spacing:.02em;margin-top:44px}
+</style><div class="mark">“</div><div class="t"><p>${img(q.text)}</p></div>
 <div class="f"><div>${esc(q.author)}${q.source ? `<small>${esc(q.source)}</small>` : ""}</div><div class="u">killtheboy.my.id/sastra</div></div>`;
 }
 
@@ -126,6 +143,10 @@ quotes.forEach((q, i) => {
   writeFileSync(src, cardHtml(q));
   execFileSync(bin, ["--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=10000",
     "--window-size=1200,630", `--screenshot=${join(dir, "card.png")}`, `file://${src}`], { stdio: "ignore" });
+  const sst = join(tmp, `${s}-story.html`);
+  writeFileSync(sst, storyHtml(q));
+  execFileSync(bin, ["--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=10000",
+    "--window-size=1080,1920", `--screenshot=${join(dir, "story.png")}`, `file://${sst}`], { stdio: "ignore" });
   console.log(`${s}`);
 });
 console.log(`${quotes.length} quotes -> ${outRoot}`);

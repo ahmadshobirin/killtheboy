@@ -90,12 +90,13 @@
     .quote blockquote::before { content: "“"; display: block; font: 400 clamp(5rem, 3rem + 9vw, 11rem)/.6 var(--display); margin-block-end: .08em; }
     .quote figcaption { margin-block-start: 22px; font-size: var(--step-small); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
     .quote figcaption .src { display: block; opacity: .7; font-weight: 400; margin-block-start: 4px; }
-    .share { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 26px; }
-    .share button { display: inline-grid; place-items: center; inline-size: 52px; block-size: 52px; padding: 0; color: var(--night-ink); background: none; border: 2px solid var(--night-ink); border-radius: 50%; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease); }
-    .share button svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .share button svg.fill { fill: currentColor; stroke: none; }
+    .share { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+    .share button { display: inline-flex; align-items: center; gap: 12px; block-size: 52px; padding-inline: 20px 24px; color: var(--night-ink); background: none; border: 2px solid var(--night-ink); border-radius: 99px; cursor: pointer; font: 600 var(--step-small)/1 var(--text); letter-spacing: .08em; text-transform: uppercase; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+    .share .ic { display: grid; place-items: center; inline-size: 22px; block-size: 22px; }
+    .share svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .share svg.fill { fill: currentColor; stroke: none; }
     .share .primary { background: var(--night-ink); color: var(--night); }
-    .share .done { background: #fff; border-color: #fff; color: var(--night); }
+    .share button[disabled] { opacity: .6; cursor: progress; }
     @media (hover: hover) {
       .share button:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--night-ink); }
       .share .primary:hover { box-shadow: 4px 4px 0 #fff; }
@@ -189,49 +190,44 @@
       }
 
       var ICON_WA = '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .9.9-2.9-.2-.3A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.200 3c.1.2 2 3.200 5 4.400 2.500 1 3 .8 3.500.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400l-.5-.3-1.800-.9c-.3-.1-.5-.1-.7.1l-.9 1.100c-.2.200-.3.200-.6.100-.3-.2-1.200-.4-2.200-1.400-.8-.7-1.400-1.600-1.500-1.900-.2-.3 0-.4.100-.6l.4-.5.3-.4v-.5l-.8-2c-.2-.5-.4-.5-.6-.5z"/></svg>';
-      var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
-      var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg>';
-      var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+      var ICON_IMG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
       var shareUrl = function (q) { return location.origin + "/sastra/k/" + window.sastraSlug(q) + "/"; };
       $("quotes").innerHTML = quotes.map(function (q, i) {
         return '<figure class="quote"><blockquote>' + esc(q.text) + '</blockquote>' +
           '<figcaption>' + esc(q.author) + tag(q) + (q.source ? '<span class="src">' + esc(q.source) + '</span>' : '') + '</figcaption>' +
           '<div class="share" role="group" aria-label="Bagikan kutipan">' +
-          '<button type="button" class="primary" data-wa="' + i + '" title="Kirim lewat WhatsApp" aria-label="Kirim lewat WhatsApp">' + ICON_WA + '</button>' +
-          '<button type="button" data-share="' + i + '" title="Bagikan" aria-label="Bagikan" hidden>' + ICON_SHARE + '</button>' +
-          '<button type="button" data-copy="' + i + '" title="Salin tautan" aria-label="Salin tautan">' + ICON_LINK + '</button></div></figure>';
+          '<button type="button" class="primary" data-wa="' + i + '"><span class="ic">' + ICON_WA + '</span><span class="lb">WhatsApp</span></button>' +
+          '<button type="button" data-img="' + i + '"><span class="ic">' + ICON_IMG + '</span><span class="lb">Gambar story</span></button>' +
+          '</div></figure>';
       }).join("");
 
-      var flash = function (btn, ok) {
-        if (!btn._icon) btn._icon = btn.innerHTML;
-        btn.innerHTML = ok ? ICON_CHECK : btn._icon;
-        btn.classList.toggle("done", ok);
-        clearTimeout(btn._t);
-        btn._t = setTimeout(function () { btn.innerHTML = btn._icon; btn.classList.remove("done"); }, 1800);
+      var shareImage = function (b, q, slug) {
+        var lb = b.querySelector(".lb"), old = lb.textContent;
+        var done = function () { b.disabled = false; lb.textContent = old; };
+        b.disabled = true; lb.textContent = "Menyiapkan…";
+        var src = "/sastra/k/" + slug + "/story.png";
+        fetch(src).then(function (r) { return r.blob(); }).then(function (blob) {
+          var file = new File([blob], slug + ".png", { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            return navigator.share({ files: [file] });
+          }
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = slug + ".png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          lb.textContent = "Tersimpan";
+          return new Promise(function (ok) { setTimeout(ok, 1600); });
+        }).catch(function () {}).then(done);
       };
-      var copy = function (text) {
-        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-        return new Promise(function (ok, no) {
-          var t = document.createElement("textarea");
-          t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-          document.body.appendChild(t); t.select();
-          try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); } finally { t.remove(); }
-        });
-      };
-      if (navigator.share) {
-        Array.prototype.forEach.call(document.querySelectorAll("button[data-share]"), function (b) { b.hidden = false; });
-      }
       $("quotes").addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-wa], button[data-share], button[data-copy]");
-        if (!b) return;
-        var q = quotes[+(b.dataset.wa || b.dataset.share || b.dataset.copy)], url = shareUrl(q);
-        var text = "\u201C" + q.text + "\u201D \u2014 " + q.author;
+        var b = e.target.closest("button[data-wa], button[data-img]");
+        if (!b || b.disabled) return;
+        var q = quotes[+(b.dataset.wa || b.dataset.img)], slug = window.sastraSlug(q);
         if (b.dataset.wa != null) {
-          window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
-        } else if (b.dataset.share != null) {
-          navigator.share({ title: q.author, text: text, url: url }).catch(function () {});
+          var text = "\u201C" + q.text + "\u201D \u2014 " + q.author;
+          window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + shareUrl(q)), "_blank", "noopener");
         } else {
-          copy(url).then(function () { flash(b, true); }, function () { flash(b, false); });
+          shareImage(b, q, slug);
         }
       });
     })();
