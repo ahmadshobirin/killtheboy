@@ -36,7 +36,7 @@ window.KTB = {
   // Off duty.
   offDuty: [
     { title: "Career mode", role: "Playing", text: "EA FC, far too many seasons with the same club and a transfer budget I never respect.", image: "assets/football.jpg", pos: "40% 50%" },
-    { title: "Sastra Indonesia", role: "Reading", text: "Indonesian novels and short stories, read between deploys and long builds.", image: "assets/old-books.jpg", pos: "50% 50%" },
+    { title: "Sastra Indonesia", role: "Reading", text: "Indonesian novels and short stories, read between deploys and long builds.", url: "/sastra/", image: "assets/old-books.jpg", pos: "50% 50%" },
     { title: "Card games", role: "Playing", text: "Anything with a deck, a table and a little strategy. Cekelan Pitu, a four-player remi with a wild joker, runs on this server.", url: "https://jenggesan.killtheboy.my.id", image: "assets/playing-card.jpg", pos: "100% 40%", zoom: 1.3 },
     { title: "Skald", role: "Watching", text: "My own film library, streamed from the home server through Jellyfin.", url: "https://jellyfin.killtheboy.my.id", image: "assets/skald.jpg", pos: "50% 50%" },
   ],

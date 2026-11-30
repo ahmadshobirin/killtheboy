@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sastra Indonesia · Kill the boy</title>
+  <meta name="description" content="Buku sastra Indonesia yang sudah dibaca Shob, dan kutipan yang menempel.">
+  <meta name="theme-color" content="#ff7a1f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff7a1f'/><path d='M9 6v20M9 16l12-10M9 16l12 10' stroke='%23050f16' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ff7a1f;
+      --ink: #050f16;
+      --muted: #5a2306;
+      --night: #050f16;
+      --night-ink: #ff7a1f;
+      --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+      --text: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+      --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+      --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+      --step-display: clamp(3.5rem, 1rem + 12vw, 12.5rem);
+      --margin-start: max(16px, env(safe-area-inset-left, 0px));
+      --margin-end: max(16px, env(safe-area-inset-right, 0px));
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-body)/1.55 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .night a:focus-visible { outline-color: var(--night-ink); }
+    ::selection { background: var(--ink); color: var(--bg); }
+    h1, h2, h3, p, figure, blockquote, ol { margin: 0; padding: 0; }
+    h1, h2, h3 { font-weight: 400; }
+    .display { font-family: var(--display); text-transform: uppercase; letter-spacing: -0.01em; line-height: .86; }
+    .frame { padding-inline: var(--margin-start) var(--margin-end); max-inline-size: 1680px; margin-inline: auto; }
+    .small { font-size: var(--step-small); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+    .tag { display: inline-block; vertical-align: middle; margin-inline-start: 10px; padding: 2px 8px; border: 1.5px solid currentColor; border-radius: 99px; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+
+    /* ---------- Top bar ---------- */
+    .bar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--bg); border-block-end: 2px solid var(--ink); }
+    .bar .frame { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; }
+    .bar a { text-decoration: none; display: inline-flex; align-items: center; min-block-size: 44px; }
+    .bar a:hover { text-decoration: underline; }
+    .bar nav { display: flex; gap: 20px; }
+
+    /* ---------- Intro ---------- */
+    .intro { padding-block: clamp(56px, 10vw, 140px) clamp(40px, 6vw, 80px); }
+    .intro h1 { font-size: var(--step-display); }
+    .intro .lede { max-inline-size: 34ch; margin-block-start: 28px; font-size: var(--step-lead); line-height: 1.35; }
+    .counts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-block-start: 28px; }
+
+    /* ---------- Books ---------- */
+    .books { padding-block-end: clamp(72px, 10vw, 140px); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block-end: 16px; border-block-end: 2px solid currentColor; }
+    .sec-head h2 { font-size: var(--step-head); }
+    .shelf { list-style: none; }
+    .sub { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1; text-transform: uppercase; margin-block: clamp(48px, 7vw, 88px) 8px; }
+    .book { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding-block: 20px; border-block-end: 2px solid var(--ink); transition: background-color .25s var(--ease), color .25s var(--ease), padding-inline .25s var(--ease); }
+    .book .no { font-weight: 600; font-variant-numeric: tabular-nums; padding-block-start: .5em; }
+    .book h3 { font-family: var(--display); text-transform: uppercase; font-size: clamp(2rem, 1rem + 4.4vw, 4.75rem); line-height: .95; overflow-wrap: anywhere; }
+    .book .by { font-size: var(--step-lead); line-height: 1.3; }
+    .book .meta { color: var(--muted); font-size: var(--step-small); }
+    .book h3, .book .by, .book .meta, .book .note { grid-column: 2; }
+    .book .note { max-inline-size: 46ch; }
+    @media (hover: hover) {
+      .book:hover { background: var(--ink); color: var(--bg); padding-inline: 16px; }
+      .book:hover .meta { color: var(--bg); }
+    }
+    @media (min-width: 900px) {
+      .book { grid-template-columns: 3rem minmax(0, 1.6fr) minmax(0, 1fr) 5rem; align-items: baseline; padding-block: 26px; }
+      .book h3 { grid-column: 2; grid-row: 1; }
+      .book .by { grid-column: 3; grid-row: 1; }
+      .book .meta { grid-column: 4; grid-row: 1; text-align: end; }
+      .book .note { grid-column: 2 / span 2; grid-row: 2; }
+    }
+
+    /* ---------- Quotes ---------- */
+    .night { background: var(--night); color: var(--night-ink); padding-block: clamp(72px, 10vw, 140px); }
+    .night ::selection { background: var(--night-ink); color: var(--night); }
+    .quotes { display: grid; gap: clamp(56px, 9vw, 130px); margin-block-start: clamp(36px, 6vw, 72px); }
+    .quote { max-inline-size: 100%; }
+    .quote blockquote { font: 600 clamp(1.5rem, 1rem + 2.4vw, 3.25rem)/1.15 var(--text); letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }
+    .quote blockquote::before { content: "“"; display: block; font: 400 clamp(5rem, 3rem + 9vw, 11rem)/.6 var(--display); margin-block-end: .08em; }
+    .quote figcaption { margin-block-start: 22px; font-size: var(--step-small); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+    .quote figcaption .src { display: block; opacity: .7; font-weight: 400; margin-block-start: 4px; }
+    @media (min-width: 900px) {
+      .quote { max-inline-size: min(100%, 24em); }
+      .quote:nth-child(even) { justify-self: end; }
+    }
+
+    /* ---------- Footer ---------- */
+    footer { padding-block: 40px 56px; }
+    footer .frame { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    footer a { font: 600 var(--step-body)/1 var(--text); min-block-size: 44px; display: inline-flex; align-items: center; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="frame">
+      <a href="/">← Kill the boy</a>
+      <nav aria-label="Bagian halaman">
+        <a href="#buku">Buku</a>
+        <a href="#kutipan">Kutipan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro frame" aria-labelledby="top-h">
+      <h1 class="display" id="top-h">Sastra<br>Indonesia</h1>
+      <p class="lede" id="lede"></p>
+      <p class="counts small" id="counts"></p>
+    </section>
+
+    <section class="books frame" id="buku" aria-labelledby="buku-h">
+      <div class="sec-head"><h2 class="display" id="buku-h">Buku</h2><span class="small" id="buku-n"></span></div>
+      <ol class="shelf" id="shelf"></ol>
+      <h3 class="sub" id="terjemahan-h" hidden>Buku terjemahan</h3>
+      <ol class="shelf" id="shelf-tr" aria-labelledby="terjemahan-h" hidden></ol>
+    </section>
+
+    <section class="night" id="kutipan" aria-labelledby="kutipan-h">
+      <div class="frame">
+        <div class="sec-head"><h2 class="display" id="kutipan-h">Kutipan</h2><span class="small" id="kutipan-n"></span></div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <a href="/">← Kembali ke Kill the boy</a>
+      <span class="small">Dibaca di sela deploy</span>
+    </div>
+  </footer>
+
+  <noscript><p class="frame">Halaman ini memerlukan JavaScript untuk menampilkan daftar buku dan kutipan.</p></noscript>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var d = window.SASTRA || {};
+      var books = d.books || [], quotes = d.quotes || [];
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+      var tag = function (o) { return o.sample ? '<span class="tag">Contoh</span>' : ""; };
+      var two = function (n) { return String(n).padStart(2, "0"); };
+
+      $("lede").textContent = d.lede || "";
+      $("counts").textContent = books.length + " buku · " + quotes.length + " kutipan";
+      $("buku-n").textContent = books.length + " judul";
+      $("kutipan-n").textContent = quotes.length + " kutipan";
+
+      var row = function (b, i) {
+        return '<li class="book"><span class="no">' + two(i + 1) + '</span>' +
+          '<h3>' + esc(b.title) + tag(b) + '</h3>' +
+          '<p class="by">' + esc(b.author) + '</p>' +
+          (b.year ? '<p class="meta">' + esc(b.year) + '</p>' : '') +
+          (b.note ? '<p class="note">' + esc(b.note) + '</p>' : '') + '</li>';
+      };
+      var local = books.filter(function (b) { return !b.translated; });
+      var trans = books.filter(function (b) { return b.translated; });
+      $("shelf").innerHTML = local.map(row).join("");
+      if (trans.length) {
+        $("shelf-tr").innerHTML = trans.map(row).join("");
+        $("shelf-tr").hidden = false;
+        $("terjemahan-h").hidden = false;
+      }
+
+      $("quotes").innerHTML = quotes.map(function (q) {
+        return '<figure class="quote"><blockquote>' + esc(q.text) + '</blockquote>' +
+          '<figcaption>' + esc(q.author) + tag(q) + (q.source ? '<span class="src">' + esc(q.source) + '</span>' : '') + '</figcaption></figure>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
