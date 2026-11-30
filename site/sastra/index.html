@@ -90,6 +90,10 @@
     .quote blockquote::before { content: "“"; display: block; font: 400 clamp(5rem, 3rem + 9vw, 11rem)/.6 var(--display); margin-block-end: .08em; }
     .quote figcaption { margin-block-start: 22px; font-size: var(--step-small); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
     .quote figcaption .src { display: block; opacity: .7; font-weight: 400; margin-block-start: 4px; }
+    .share { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 22px; }
+    .share button { font: 600 var(--step-small)/1 var(--text); letter-spacing: .08em; text-transform: uppercase; min-block-size: 44px; padding-inline: 18px; color: inherit; background: none; border: 2px solid currentColor; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+    .share button:hover { background: var(--night-ink); color: var(--night); }
+    .share button:focus-visible { outline: 3px solid var(--night-ink); outline-offset: 3px; }
     @media (min-width: 900px) {
       .quote { max-inline-size: min(100%, 24em); }
       .quote:nth-child(even) { justify-self: end; }
@@ -144,6 +148,7 @@
   </footer>
 
   <noscript><p class="frame">Halaman ini memerlukan JavaScript untuk menampilkan daftar buku dan kutipan.</p></noscript>
+  <script src="slug.js?1"></script>
   <script src="data.js?202611300208"></script>
   <script>
     (function () {
@@ -175,10 +180,42 @@
         $("terjemahan-h").hidden = false;
       }
 
-      $("quotes").innerHTML = quotes.map(function (q) {
+      var shareUrl = function (q) { return location.origin + "/sastra/k/" + window.sastraSlug(q) + "/"; };
+      $("quotes").innerHTML = quotes.map(function (q, i) {
         return '<figure class="quote"><blockquote>' + esc(q.text) + '</blockquote>' +
-          '<figcaption>' + esc(q.author) + tag(q) + (q.source ? '<span class="src">' + esc(q.source) + '</span>' : '') + '</figcaption></figure>';
+          '<figcaption>' + esc(q.author) + tag(q) + (q.source ? '<span class="src">' + esc(q.source) + '</span>' : '') + '</figcaption>' +
+          '<div class="share"><button type="button" data-share="' + i + '">Bagikan</button>' +
+          '<button type="button" data-copy="' + i + '">Salin tautan</button></div></figure>';
       }).join("");
+
+      var flash = function (btn, msg) {
+        var old = btn.dataset.label || (btn.dataset.label = btn.textContent);
+        btn.textContent = msg;
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.textContent = old; }, 1800);
+      };
+      var copy = function (text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (ok, no) {
+          var t = document.createElement("textarea");
+          t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+          document.body.appendChild(t); t.select();
+          try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); } finally { t.remove(); }
+        });
+      };
+      $("quotes").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-share], button[data-copy]");
+        if (!b) return;
+        var q = quotes[+(b.dataset.share || b.dataset.copy)], url = shareUrl(q);
+        var text = "\u201C" + q.text + "\u201D \u2014 " + q.author;
+        if (b.dataset.share != null && navigator.share) {
+          navigator.share({ title: q.author, text: text, url: url }).catch(function () {});
+        } else {
+          copy(b.dataset.share != null ? text + "\n" + url : url).then(
+            function () { flash(b, "Tersalin"); },
+            function () { flash(b, "Gagal menyalin"); });
+        }
+      });
     })();
   </script>
 </body>
